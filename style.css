@@ -1,96 +1,195 @@
-body{
-    font-family: "Inter", sans-serif;
-}
-.gradient-bg{
-    background: linear- gradient(135deg,#f57fa 0%, #c3cfe2 100%);
-}
-.modal-backdrop{
-    background-color: rgba(0,0,0,0.5);
+/* Login-Page */
+.login-page{
+    width: 1vw;
+    height: 1vh;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3); /* Offset-X, Offset-Y, Blur, Color */
 }
 
-/* Custom styles for mood radio button */
-.mood-radio: checked + label{
-    transform: scale(1.1);
-    border-color: #3b82f6; /* blue-500 */
+/* Header */
+.login-page,h1{
+    font-family: inter;
+    text-align:center;
+    font-size: 40px;
+    margin:0px;
+    padding:0px;
 }
 
-div{
-    opacity: 1;
+.login-page,p{
+    text-align: center;
 }
 
-/* Positioning */
-.fixed { position: fixed; }
-.sticky { position: sticky; }
-.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
-.top-0 { top: 0; }
-.z-20 { z-index: 20; }
-.z-30 { z-index: 30; }
+/* Basic styles for the entire page */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
 
-/* Spacing */
-.m-4 { margin: 1rem; }
-.mx-auto { margin-left: auto; margin-right: auto; }
-.mb-2 { margin-bottom: 0.5rem; }
-.mb-4 { margin-bottom: 1rem; }
-.mb-6 { margin-bottom: 1.5rem; }
-.mb-8 { margin-bottom: 2rem; }
-.ml-3 { margin-left: 0.75rem; }
-.mt-1 { margin-top: 0.25rem; }
+/* A container to center the content */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
 
-/* Display */
-.block { display: block; }
-.flex { display: flex; }
-.grid { display: grid; }
-.hidden { display: none; }
+/* Styles for different sections */
+.page {
+    display: none; /* Hide all pages by default */
+}
+.page.active {
+    display: block; /* Show the active page */
+}
 
-/* Sizing */
-.h-10 { height: 2.5rem; }
-.h-12 { height: 3rem; }
-.h-20 { height: 5rem; }
-.w-10 { width: 2.5rem; }
-.w-12 { width: 3rem; }
-.w-full { width: 100%; }
-.max-w-lg { max-width: 32rem; }
-.max-w-md { max-width: 28rem; }
+/* Basic styling for form inputs and buttons */
+input[type="text"], input[type="number"], input[type="datetime-local"], select, textarea, button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    box-sizing: border-box; /* Important for consistent sizing */
+}
 
-/* Borders & Radius */
-.border { border-width: 1px; }
-.border-2 { border-width: 2px; }
-.border-gray-300 { border-color: rgb(209, 213, 219); }
-.rounded-lg { border-radius: 0.5rem; }
-.rounded-2xl { border-radius: 1rem; }
-.rounded-full { border-radius: 9999px; }
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
 
-/* Background Colors */
-.bg-blue-500 { background-color: rgb(59, 130, 246); }
-.bg-green-500 { background-color: rgb(34, 197, 94); }
-.bg-red-500 { background-color: rgb(239, 68, 68); }
-.bg-gray-200 { background-color: rgb(229, 231, 235); }
-.bg-white { background-color: #fff; }
+button:hover {
+    background-color: #0056b3;
+}
 
-/* Text */
-.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-.text-2xl { font-size: 1.5rem; line-height: 2rem; }
-.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
-.text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+/* Header styles */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
 
-.text-gray-700 { color: rgb(55, 65, 81); }
-.text-blue-600 { color: rgb(37, 99, 235); }
-.text-white { color: #fff; }
-.font-bold { font-weight: 700; }
-.font-medium { font-weight: 500; }
-.font-semibold { font-weight: 600; }
+#logout-btn {
+    background-color: red;
+    width: auto;
+    padding: 8px 12px;
+}
 
-/* Hover States */
-.hover\:bg-blue-600:hover { background-color: rgb(37, 99, 235); }
-.hover\:bg-red-600:hover { background-color: rgb(220, 38, 38); }
-.hover\:scale-105:hover { transform: scale(1.05); }
+#edit-profile-btn{
+    background-color: black;
+    width: auto;
+    padding: 8px 12px;
 
-/* Shadows */
-.shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-.shadow-md { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-.shadow-lg { box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
-.shadow-xl { box-shadow: 0 20px 25px rgba(0,0,0,0.1); }
+}
+
+main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+main,h1{
+    text-align: left;
+    font-size: 36px;
+
+}
+
+main,p{
+    text-align: Left;
+    font-size: 24px;
+    color: rgb(180, 176, 176);
+
+}
+
+.records-section {
+    grid-column: 1 / 2;
+}
+.journal-section, .averages-section {
+    grid-column: 2 / 3;
+}
+
+/* Records and Appointments */ 
+.records-section,p{
+    font-size: 24px;
+    color: black;
+}
+
+.record-section{
+    border: 2px solid rgb(200, 200, 200);
+    border-radius: 5px;
+}
 
 
+.records-list{
+    font-size: 18px;
+    color: rgb(185, 185, 185);    
+}
+/* Styling for the list of records */
+.record-item {
+    background-color: #e9ecef;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    border-left: 4px solid #007bff;
+}
+.record-item.appointment {
+     border-left: 4px solid #28a745; /* Green for appointments */
+}
+
+h1, h2 {
+    color: #444;
+}
+
+/* My wellness journal */
+.journal-section,h2{
+    font-size: 24px;
+    color: black;
+}
+
+/* Mood selector */
+.mood-selector {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+}
+.mood-selector div {
+    text-align: center;
+    font-size: 16px;
+    color: rgb(169, 169, 169);
+}
+.mood-selector input[type="radio"] {
+    margin-bottom: 5px;
+}
+
+/* stress Selection */
+.stress-selection{
+    font-size: 16px;
+
+}
+
+/* Simple modal styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+}
