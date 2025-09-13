@@ -1,0 +1,19 @@
+body{
+    font-family: "Inter", sans-serif;
+}
+.gradient-bg{
+    background: linear- gradient(135deg,#f57fa 0%, #c3cfe2 100%);
+}
+.modal-backdrop{
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* Custom styles for mood radio button */
+.mood-radio: checked + label{
+    transform: scale(1.1);
+    border-color: #3b82f6; /* blue-500 */
+}
+
+div{
+    opacity: 1;
+}
